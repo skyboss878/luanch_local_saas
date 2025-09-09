@@ -1,0 +1,36 @@
+/* Import Tailwind's base, components, and utilities */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Establish the core visual theme using CSS variables from your design */
+@layer base {
+  :root {
+    --primary: #00f5ff;
+    --secondary: #ff00ff;
+    --accent: #00ff00;
+    --dark: #0a0a1a;
+    --darker: #050510;
+    --darkest: #020205;
+    --glass: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    /* We use Tailwind classes for the background gradient in App.jsx now, but keep this as a fallback */
+    background-color: var(--dark);
+    color: #ffffff;
+    overflow-x: hidden;
+  }
+}
+
+/* Define reusable custom utility classes, like the gradient text effect */
+@layer utilities {
+  .gradient-text {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}

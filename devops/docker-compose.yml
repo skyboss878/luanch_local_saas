@@ -1,0 +1,67 @@
+# Docker Compose file for orchestrating the local development environment.
+# Run `docker-compose up --build` from this directory.
+
+version: '3.8'
+
+services:
+  # Backend FastAPI Service
+  backend:
+    build:
+      context: ../viralis_ai_backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../viralis_ai_backend/app:/app/app # Mount local code for hot-reloading
+    env_file:
+      - ../viralis_ai_backend/.env # Load environment variables from .env file
+    depends_on:
+      - db
+      - redis
+    networks:
+      - app-network
+
+  # Frontend React Service
+  frontend:
+    build:
+      context: ../viralis_ai_frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    volumes:
+      - ../viralis_ai_frontend/src:/app/src # Mount local code for hot-reloading
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+  # PostgreSQL Database
+  db:
+    image: postgres:15-alpine
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER:-postgres}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-postgres}
+      - POSTGRES_DB=${POSTGRES_DB:-app}
+    ports:
+      - "5432:5432"
+    networks:
+      - app-network
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  postgres_data:

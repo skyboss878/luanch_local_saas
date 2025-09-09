@@ -1,0 +1,25 @@
+FastAPI and Web Server
+​fastapi
+uvicorn[standard]
+python-multipart
+​Database
+​sqlalchemy[asyncio]
+asyncpg
+alembic
+​Pydantic and Settings
+​pydantic
+pydantic-settings
+​Security and Authentication
+​passlib[bcrypt]
+python-jose[cryptography]
+​API Client for Testing
+​httpx
+​Redis Cache
+​redis
+​AI Service Integration
+​replicate
+​Payment Integration
+​stripe
+​Email Sending (NEW)
+​python-dotenv
+fastapi-mail
